@@ -6,7 +6,6 @@ plugins {
 
 publish {
     configurePom(
-        artifactId = "compiler",
         pomName = "Metro Utils Compiler",
         pomDescription = "Code generator for metro-utils",
     )
