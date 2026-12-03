@@ -1,5 +1,17 @@
 # Change Log
 
+## [0.7.0]
+
+### Added
+
+- Kotlin Multiplatform support for `annotations`: `jvm`, `iosArm64`, `iosSimulatorArm64`, `iosX64`,
+  `macosArm64`, `macosX64`
+
+### Changed
+
+- Upgraded `vanniktech/gradle-maven-publish-plugin` from `0.30.0` to `0.37.0`
+- Upgraded `binary-compatibility-validator` from `0.16.3` to `0.18.2`
+
 ## [0.5.0] - 2025-12-11
 
 ### Changed

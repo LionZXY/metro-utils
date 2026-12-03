@@ -2,13 +2,10 @@ package uk.kulikov.convention
 
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinJvm
+import com.vanniktech.maven.publish.KotlinMultiplatform
 import com.vanniktech.maven.publish.MavenPublishBaseExtension
-import com.vanniktech.maven.publish.SonatypeHost
 import org.gradle.api.Plugin
 import org.gradle.api.Project
-import org.gradle.api.publish.PublishingExtension
-import org.gradle.api.publish.maven.MavenPublication
-import org.gradle.kotlin.dsl.the
 import javax.inject.Inject
 
 open class PublishConventionPlugin : Plugin<Project> {
@@ -29,11 +26,20 @@ open class PublishConventionPlugin : Plugin<Project> {
         if (!target.gradle.startParameter.taskNames.any { it.contains("publishToMavenLocal") }) {
             mavenPublishing.signAllPublications()
         }
-        mavenPublishing.publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL, automaticRelease = true)
+        mavenPublishing.publishToMavenCentral(automaticRelease = true)
 
         target.plugins.withId("org.jetbrains.kotlin.jvm") {
             mavenPublishing.configure(
                 platform = KotlinJvm(
+                    javadocJar = JavadocJar.Empty(),
+                    sourcesJar = true,
+                ),
+            )
+        }
+
+        target.plugins.withId("org.jetbrains.kotlin.multiplatform") {
+            mavenPublishing.configure(
+                platform = KotlinMultiplatform(
                     javadocJar = JavadocJar.Empty(),
                     sourcesJar = true,
                 ),
@@ -53,19 +59,12 @@ open class PublishExtension @Inject constructor(
     private val target: Project,
 ) {
     fun configurePom(
-        artifactId: String,
         pomName: String,
         pomDescription: String,
     ) {
-        target.the<PublishingExtension>()
-            .publications.withType(MavenPublication::class.java)
-            .configureEach {
-                this.artifactId = artifactId
-
-                pom {
-                    name.set(pomName)
-                    description.set(pomDescription)
-                }
-            }
+        target.extensions.getByType(MavenPublishBaseExtension::class.java).pom {
+            name.set(pomName)
+            description.set(pomDescription)
+        }
     }
 }

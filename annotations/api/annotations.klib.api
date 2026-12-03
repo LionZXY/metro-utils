@@ -1,0 +1,23 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, macosArm64, macosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <metro-utils:annotations>
+open annotation class uk.kulikov.metro.assisted/AssistedKey : kotlin/Annotation { // uk.kulikov.metro.assisted/AssistedKey|null[0]
+    constructor <init>(kotlin/String) // uk.kulikov.metro.assisted/AssistedKey.<init>|<init>(kotlin.String){}[0]
+
+    final val value // uk.kulikov.metro.assisted/AssistedKey.value|{}value[0]
+        final fun <get-value>(): kotlin/String // uk.kulikov.metro.assisted/AssistedKey.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class uk.kulikov.metro.assisted/ContributesAssistedFactory : kotlin/Annotation { // uk.kulikov.metro.assisted/ContributesAssistedFactory|null[0]
+    constructor <init>(kotlin.reflect/KClass<*>, kotlin.reflect/KClass<*>) // uk.kulikov.metro.assisted/ContributesAssistedFactory.<init>|<init>(kotlin.reflect.KClass<*>;kotlin.reflect.KClass<*>){}[0]
+
+    final val boundType // uk.kulikov.metro.assisted/ContributesAssistedFactory.boundType|{}boundType[0]
+        final fun <get-boundType>(): kotlin.reflect/KClass<*> // uk.kulikov.metro.assisted/ContributesAssistedFactory.boundType.<get-boundType>|<get-boundType>(){}[0]
+    final val scope // uk.kulikov.metro.assisted/ContributesAssistedFactory.scope|{}scope[0]
+        final fun <get-scope>(): kotlin.reflect/KClass<*> // uk.kulikov.metro.assisted/ContributesAssistedFactory.scope.<get-scope>|<get-scope>(){}[0]
+}
