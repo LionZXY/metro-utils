@@ -1,5 +1,12 @@
 # Change Log
 
+## [0.7.1]
+
+### Fixed
+
+- Release workflow: pass `tag_name` to the GitHub release step so manual `workflow_dispatch` runs no longer fail
+  with "GitHub Releases requires a tag"
+
 ## [0.7.0]
 
 ### Added
