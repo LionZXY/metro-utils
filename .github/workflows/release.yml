@@ -10,7 +10,12 @@ permissions:
   contents: write
 
 jobs:
+  read-project-properties:
+    if: github.repository == 'LionZXY/metro-utils'
+    uses: ./.github/workflows/call-read-project-properties.yml
+
   publish-release:
+    needs: read-project-properties
     runs-on: macos-latest
     if: github.repository == 'LionZXY/metro-utils'
     timeout-minutes: 25
@@ -36,17 +41,10 @@ jobs:
         id: release_notes
         uses: ffurrer2/extract-release-notes@v2
 
-      - name: Read project version
-        id: project_properties
-        uses: christian-draeger/read-properties@908f99d3334be3802ec7cb528395a69d19914e7b # 1.1.1
-        with:
-          path: gradle.properties
-          properties: VERSION_NAME
-
       - name: Create release
         uses: softprops/action-gh-release@9d7c94cfd0a1f3ed45544c887983e9fa900f0564 # v2
         with:
-          tag_name: ${{ steps.project_properties.outputs.VERSION_NAME }}
+          tag_name: ${{ needs.read-project-properties.outputs.project_version }}
           body: ${{ steps.release_notes.outputs.release_notes }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,5 +1,12 @@
 # Change Log
 
+## [0.7.2]
+
+### Fixed
+
+- Release workflow: read the project version in a reusable `ubuntu-latest` workflow, because
+  `christian-draeger/read-properties` only works on Linux runners
+
 ## [0.7.1]
 
 ### Fixed

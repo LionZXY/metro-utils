@@ -1,0 +1,22 @@
+name: "Read Project Properties"
+on:
+  workflow_call:
+    outputs:
+      project_version:
+        description: "Project version from gradle.properties"
+        value: ${{ jobs.read_project_properties.outputs.project_version }}
+jobs:
+  read_project_properties:
+    name: "Read Project Properties"
+    runs-on: ubuntu-latest
+    outputs:
+      project_version: ${{ steps.properties.outputs.VERSION_NAME }}
+    steps:
+      - name: "Checkout Repository"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: "Read Project Properties"
+        id: properties
+        uses: christian-draeger/read-properties@908f99d3334be3802ec7cb528395a69d19914e7b # 1.1.1
+        with:
+          path: './gradle.properties'
+          properties: 'VERSION_NAME'
